@@ -1,0 +1,25 @@
+
+{
+  "servers": {
+    "github-custom": {
+      "type": "stdio",
+      "command": "dotnet",
+      "args": [
+        "run",
+        "--project",
+        "${workspaceFolder}/GitHubMcpServer.csproj"
+      ],
+      "env": {
+        "GITHUB_TOKEN": "${input:githubToken}"
+      }
+    }
+  },
+  "inputs": [
+    {
+      "id": "githubToken",
+      "type": "promptString",
+      "description": "Enter your GitHub Personal Access Token",
+      "password": true
+    }
+  ]
+}
